@@ -1,17 +1,21 @@
 <template>
   <section class="hero-section">
     <video autoplay muted loop playsinline class="background-video">
-      <source src="/videos/anuncio1.mp4" type="video/mp4" />
+      <source src="/videos\Video Project 9.mp4" type="video/mp4" />
     </video>
-<div class="line-separator"></div>  
+
+
+<!--<div class="line-separator"></div>  
     <div class="marquee-container">
       <p class="marquee-content">
-       Diseño Web Profesional · Páginas Web desde 250€ · Hosting + Dominio · Entrega Rápida · Google Business Incluido · Soporte Total · ¡Impulsa Tu Negocio Ahora!
+       Diseño Web Profesional · Páginas Web desde 150€ · Hosting + Dominio · Entrega Rápida · Google Business Incluido · Soporte Total · ¡Impulsa Tu Negocio Ahora!
      DISEÑO Y DESARROLLO DE PÁGINAS WEB · TU PÁGINA WEB PERSONALIZADA · SEO y SEM  Diseño de Páginas Web para Negocios · SEO y visibilidad en Google · Tiendas Online · Webs Profesionales · Optimización móvil · Experiencias Modernas para Impulsar tu Marca
-Páginas Web desde 299€ · Tu Negocio en Google · Más Clientes · Más Ventas · Hosting + Dominio · Diseño Profesional que Conecta · Resultados Reales
+· Tu Negocio en Google · Más Clientes · Más Ventas · Hosting + Dominio ·
 
       </p>
     </div>
+
+    -->
   </section>
 </template>
 

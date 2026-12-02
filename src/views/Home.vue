@@ -16,7 +16,7 @@
   <h2> Nuestra Metodología </h2>
 
   <p>
-    En InnovaWeb® transformamos ideas en plataformas digitales estratégicas,
+    En Paginas web economicas® transformamos ideas en plataformas digitales estratégicas,
     rápidas y orientadas a resultados. Nuestro proceso combina ingeniería de alto 
     nivel, diseño premium y optimización técnica avanzada que garantiza rendimiento,
     seguridad y visibilidad en Google.
@@ -33,10 +33,22 @@
 </section>
 
 
-  <div class="line-separator"></div> 
+
+<div class="marquee-container">
+
+      <p class="marquee-content">
+       Diseño Web Profesional · Páginas Web desde 150€ · Hosting + Dominio · Entrega Rápida · Google Business Incluido · Soporte Total · ¡Impulsa Tu Negocio Ahora!
+     DISEÑO Y DESARROLLO DE PÁGINAS WEB · TU PÁGINA WEB PERSONALIZADA · SEO y SEM  Diseño de Páginas Web para Negocios · SEO y visibilidad en Google · Tiendas Online · Webs Profesionales · Optimización móvil · Experiencias Modernas para Impulsar tu Marca
+· Tu Negocio en Google · Más Clientes · Más Ventas · Hosting + Dominio ·
+
+      </p>
+    </div>
+
+ 
+
    <section id="precios" class="pricing-section" data-aos="fade-in">
 
-   <h2 data-aos="fade-right">Nuestros Planes y Precios</h2>
+   <h2 data-aos="fade-right" class="h2-pricing">Nuestros Planes y Precios</h2>
   
 <div class="pricing-container">
    
@@ -119,7 +131,7 @@
 </section>
 
 
-  <div class="line-separator"></div> 
+  <div class="line-separator" ></div> 
 
     <section class="portfolio container">
       <h2 data-aos="fade-left">Proyectos Recientes</h2>
@@ -190,6 +202,27 @@ export default {
   setup() {
 
     const servicios = [
+
+     {
+        titulo: 'Desarrollo Frontend',
+        descripcion: 'Aplicaciones interactivas y rápidas,adaptadas a moviles ,rapidas ,creemos interfaces interactivas y fluidas con tehnologias de ultima generation ,animaciones para una experencia inmersiva',
+        imagen: '/images/work-space-dev.png',
+      },
+      {
+        titulo: 'Diseño Web',
+        descripcion: 'Creamos sitios modernos y responsivos una página web con un diseño personalizado a partir de tu identidad corporativa ,con unestilo unico para diferencirte en tu sector.',
+        imagen: '/images/mod9.jpg',
+      },
+      {
+        titulo: 'Marqueting y SEO',
+        descripcion: 'Optimizamos tu presencia online para que tus clientes te encuentren.Estrategia SEO ,posicionamiento de nombre de marca para aparecer en los primeros puestos con el nombre de la marca,',
+        imagen: '/images/seo.png',
+      },
+      {
+        titulo: 'Mantenimiento Web',
+        descripcion: 'Soporte continuo y actualizaciones ,seguridad ,copias de respaldo y mejoras continuas  para que tu web sea siempre al dia y funcionando perfectamente',
+        imagen: '/images/mantenimiento.png',
+      },
       {
         titulo: 'Diseño Web',
         descripcion: 'Creamos sitios modernos y responsivos una página web con un diseño personalizado a partir de tu identidad corporativa ,con unestilo unico para diferencirte en tu sector.',
@@ -198,7 +231,7 @@ export default {
       {
         titulo: 'Desarrollo Frontend',
         descripcion: 'Aplicaciones interactivas y rápidas,adaptadas a moviles ,rapidas ,creemos interfaces interactivas y fluidas con tehnologias de ultima generation ,animaciones para una experencia inmersiva',
-        imagen: '/images/code.jpg',
+        imagen: '/images/work-space-dev.png',
       },
       {
         titulo: 'Marqueting y SEO',
@@ -536,7 +569,7 @@ h2.subtitle {
 }
 .line-separator {
   width: 90%;
-  height: 1px;
+  height: 0.5px;
   margin: 3rem auto;
   background: linear-gradient(90deg, rgb(150, 153, 155), #ffffff);
   background-size: 250% 250%;
@@ -549,7 +582,7 @@ h2.subtitle {
     glowPulse 4s ease-in-out infinite 1.2s;
   
   opacity: 0;
-  filter: drop-shadow(0 0 4px rgba(139, 141, 141, 0.4));
+  filter: drop-shadow(0 0 3px rgba(139, 141, 141, 0.4));
 }
 
 
@@ -575,7 +608,7 @@ h2.subtitle {
 
 @media (max-width: 600px) {
   .line-separator {
-    height: px;
+    height: 0.5px;
     animation-name: drawFlowMobile, flow, glowPulse;
   }
 
@@ -602,6 +635,33 @@ h2.subtitle {
   }
 }
 
+.marquee-container {
+  width: 100%;
+  height: 3.5rem;
+  overflow: hidden;
+  background-color: transparent;
+  
+  margin-top: 0.5rem;
+  padding:  0;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  background-color: #fff;
+  font-size: 1.5rem;
+  color: #4b4949;
+  font-weight: 500;
+  animation: move-marquee 15s linear infinite;
+  letter-spacing: 1px;
+}
+
+@keyframes move-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-30%); }
+}
+
 
 .pricing-container {
   display: flex;
@@ -609,7 +669,13 @@ h2.subtitle {
   justify-content: center;
   gap: 2rem;
 }
-
+.h2-pricing {
+  font-size: 2rem;
+  font-weight: 700;
+  color:  #6a6b6b; 
+  
+  margin-bottom: 3.5rem;
+}
 .h3-pricing {
   font-size: 1.5rem;
   font-weight: 700;
