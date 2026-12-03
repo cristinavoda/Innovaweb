@@ -1,5 +1,6 @@
 <template>
   <div id="app">
+    <CometCursor />
     <Navbar />
     <router-view />
     <CookiesBanner />
@@ -34,6 +35,7 @@ import PhoneButton from './components/PhoneButton.vue'
 import CookiesBanner from "./components/CookiesBanner.vue";
 import CookieSettingsButton from "./components/CookieSettingsButton.vue";
 import CookieSettingsModal from "./components/CookieSettingsModal.vue";
+import CometCursor from './components/CometCursor.vue'
 const showCookiesModal = ref(false)
 const showButton = ref(false)
 
