@@ -173,7 +173,7 @@ export default {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 780px) {
   .modular-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
