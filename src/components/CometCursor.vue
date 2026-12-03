@@ -69,6 +69,17 @@ function createParticle(x, y, speed, directionX, directionY) {
   })
 }
 
+function handleTouchStart(event) {
+  const touch = event.touches[0]
+  if (!touch) return
+
+  pointer.active = false
+
+  lastX = touch.clientX
+  lastY = touch.clientY
+  lastTime = performance.now()
+}
+
 function handlePointerMove(event) {
   const x = event.clientX
   const y = event.clientY
@@ -114,6 +125,16 @@ function handlePointerMove(event) {
   lastY = y
   lastTime = now
 }
+function handleTouchMove(event) {
+  const touch = event.touches[0]
+
+  if (!touch) return
+
+  handlePointerMove({
+    clientX: touch.clientX,
+    clientY: touch.clientY
+  })
+}
 
 function handlePointerLeave() {
   pointer.active = false
@@ -127,7 +148,7 @@ function drawParticles() {
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i]
 
-    // Física de las partículas
+   
     p.x += p.vx
     p.y += p.vy
 
@@ -141,21 +162,34 @@ function drawParticles() {
       continue
     }
 
-    const alpha = p.life * 0.75
+   const alpha = p.life * 0.75
 
-    // Halo exterior
-    ctx.beginPath()
-    ctx.arc(p.x, p.y, p.size + p.glow * 0.4, 0, Math.PI * 2)
+// Sombra negra para mantener el contraste sobre fotografías claras
+ctx.beginPath()
+ctx.arc(
+  p.x,
+  p.y,
+  p.size * p.life + 1.5,
+  0,
+  Math.PI * 2
+)
+ctx.fillStyle = `rgba(0, 0, 0, ${alpha * 0.45})`
+ctx.shadowColor = 'rgba(0, 0, 0, 0.7)'
+ctx.shadowBlur = 5
+ctx.fill()
 
-    ctx.fillStyle = `rgba(190, 200, 215, ${alpha * 0.10})`
-    ctx.fill()
+// Halo plateado
+ctx.shadowBlur = 0
+ctx.beginPath()
+ctx.arc(p.x, p.y, p.size + p.glow * 0.4, 0, Math.PI * 2)
+ctx.fillStyle = `rgba(190, 200, 215, ${alpha * 0.10})`
+ctx.fill()
 
-    // Núcleo plateado
-    ctx.beginPath()
-    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2)
-
-    ctx.fillStyle = `rgba(225, 230, 238, ${alpha})`
-    ctx.fill()
+// Núcleo luminoso
+ctx.beginPath()
+ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2)
+ctx.fillStyle = `rgba(225, 230, 238, ${alpha})`
+ctx.fill()
   }
 
   // Pequeño núcleo luminoso del cursor
@@ -176,15 +210,42 @@ function drawParticles() {
   }
 }
 
-
 function cleanup() {
-  if (ticker) gsap.ticker.remove(ticker)
+  if (ticker) {
+    gsap.ticker.remove(ticker)
+  }
 
-  window.removeEventListener('pointerdown', handlePointerMove)
-  window.removeEventListener('pointermove', handlePointerMove)
-  window.removeEventListener('pointerup', handlePointerLeave)
-  window.removeEventListener('pointercancel', handlePointerLeave)
-  window.removeEventListener('blur', handlePointerLeave)
+  window.removeEventListener('touchstart', handleTouchStart)
+  nada
+  window.removeEventListener(
+    'pointerdown',
+    handlePointerMove
+  )
+
+  window.removeEventListener(
+    'pointermove',
+    handlePointerMove
+  )
+
+  window.removeEventListener(
+    'touchmove',
+    handleTouchMove
+  )
+
+  window.removeEventListener(
+    'pointerup',
+    handlePointerLeave
+  )
+
+  window.removeEventListener(
+    'pointercancel',
+    handlePointerLeave
+  )
+
+  window.removeEventListener(
+    'blur',
+    handlePointerLeave
+  )
 
   resizeObserver?.disconnect()
   particles.length = 0
@@ -192,6 +253,12 @@ function cleanup() {
 
 
 onMounted(() => {
+    console.log('COMET MOUNTED')
+
+console.log(
+  'Reduced motion:',
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+)
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches
@@ -209,6 +276,12 @@ onMounted(() => {
   resizeObserver = new ResizeObserver(resizeCanvas)
   resizeObserver.observe(document.documentElement)
 
+window.addEventListener(
+  'touchstart',
+  handleTouchStart,
+  { passive: true }
+)
+
   window.addEventListener(
     'pointerdown',
     handlePointerMove,
@@ -225,6 +298,12 @@ onMounted(() => {
     'pointerup',
     handlePointerLeave
   )
+
+  window.addEventListener(
+  'touchmove',
+  handleTouchMove,
+  { passive: true }
+)
 
   window.addEventListener(
     'pointercancel',
@@ -260,10 +339,5 @@ onBeforeUnmount(cleanup)
   overflow: hidden;
    
 }
-@media (max-width: 768px) {
-  .comet-cursor {
-    touch-action: auto;
-  pointer-events: none;
-  }
-}
+
 </style>

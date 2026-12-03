@@ -1,7 +1,19 @@
 <template>
   <section class="hero-section">
-    <video autoplay muted loop playsinline class="background-video">
-      <source src="/videos\Video Project 9.mp4" type="video/mp4" />
+    <video
+      class="background-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="./images/img.png"
+      aria-hidden="true"
+    >
+      <source
+        src="/videos/Video%20Project%209.mp4"
+        type="video/mp4"
+      />
     </video>
   </section>
 </template>

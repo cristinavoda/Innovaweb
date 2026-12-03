@@ -127,7 +127,7 @@ onMounted(() => {
   top: 0;
   left: 0;
   width: 100%;
-   height: 68px;
+   height: 78px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -151,10 +151,10 @@ onMounted(() => {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 800;
 
-  color: #f2f7f5;
-  background: linear-gradient(45deg, #3a3b3a, #f7f3f3);
+  color: #373838;
+  background: linear-gradient(45deg, #3a3b3a, #cfcbcb);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -197,7 +197,7 @@ nav .nav-links a:not(.submenu-toggle) {
   padding-bottom: 4px;
   display: inline-block;
   font-weight: 500;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   gap: 0.5rem;
   z-index: 9999;
 }
@@ -293,10 +293,10 @@ nav .nav-links a.router-link-active:not(.submenu-toggle)::after {
   display: block;
   height: 3px;
   width: 100%;
-  background: rgb(129, 127, 127);
+  background: rgb(167, 165, 165);
   text-shadow: 6px 3px white;
   text-emphasis-color: white;
-  border-bottom: 1.5px solid white;
+  border-bottom: 1.5px solid rgb(27, 26, 26);
   transition: all 0.3s ease;
   border-radius: 3px;
 }
