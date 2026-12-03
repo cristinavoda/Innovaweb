@@ -173,22 +173,46 @@ export default {
   }
 }
 
-
 @media (max-width: 600px) {
   .modular-grid {
-    grid-template-columns: 1fr!important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 1.5rem;
+    padding: 1rem;
+    perspective: none;
+  }
+
+  .grid-item,
+  .grid-item.large,
+  .grid-item.medium,
+  .grid-item.small {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    height: auto;
+    min-width: 0;
   }
 
   .grid-item .image {
     width: 100%;
-    height: 150px;
+    height: 220px;
+    flex-shrink: 0;
   }
 
-  .grid-item.small {
-    grid-column: span 1;
-    grid-row: span 1;
-    width: 250px;
-    height: 350px;
+  .grid-item .text {
+    width: 100%;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    background: #fff;
+  }
+
+  .grid-item .text h3 {
+    margin-top: 0;
+  }
+
+  .grid-item .text p {
+    line-height: 1.6;
   }
 }
 </style>
