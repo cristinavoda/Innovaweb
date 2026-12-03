@@ -7,7 +7,7 @@
 
 <div class="line-separator"></div> 
 
-<h1>Diseño y desarrollo de Páginas Web</h1>
+
 
 <div class="line-separator"></div> 
 
@@ -44,9 +44,11 @@
       </p>
     </div>
 
- 
+
 
    <section id="precios" class="pricing-section" data-aos="fade-in">
+    
+     <div class="line-separator"></div>
 
    <h2 data-aos="fade-right" class="h2-pricing">Nuestros Planes y Precios</h2>
   
@@ -154,7 +156,7 @@
 
       
       <div class="contact-info">
-        <h2 data-aos="fade-down">Contacto</h2>
+        <h2 data-aos="fade-down" class="h2-contact">Contacto</h2>
        </div>
 
       <div class="contact-form" data-aos="fade-down">
@@ -223,26 +225,7 @@ export default {
         descripcion: 'Soporte continuo y actualizaciones ,seguridad ,copias de respaldo y mejoras continuas  para que tu web sea siempre al dia y funcionando perfectamente',
         imagen: '/images/mantenimiento.png',
       },
-      {
-        titulo: 'Diseño Web',
-        descripcion: 'Creamos sitios modernos y responsivos una página web con un diseño personalizado a partir de tu identidad corporativa ,con unestilo unico para diferencirte en tu sector.',
-        imagen: '/images/mod9.jpg',
-      },
-      {
-        titulo: 'Desarrollo Frontend',
-        descripcion: 'Aplicaciones interactivas y rápidas,adaptadas a moviles ,rapidas ,creemos interfaces interactivas y fluidas con tehnologias de ultima generation ,animaciones para una experencia inmersiva',
-        imagen: '/images/work-space-dev.png',
-      },
-      {
-        titulo: 'Marqueting y SEO',
-        descripcion: 'Optimizamos tu presencia online para que tus clientes te encuentren.Estrategia SEO ,posicionamiento de nombre de marca para aparecer en los primeros puestos con el nombre de la marca,',
-        imagen: '/images/seo.png',
-      },
-      {
-        titulo: 'Mantenimiento Web',
-        descripcion: 'Soporte continuo y actualizaciones ,seguridad ,copias de respaldo y mejoras continuas  para que tu web sea siempre al dia y funcionando perfectamente',
-        imagen: '/images/mantenimiento.png',
-      },
+      
     ]
 
     const portfolio = [
@@ -300,7 +283,7 @@ section {
 .hero {
   text-align: center;
 
-  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  background: linear-gradient(135deg, #ffffff, #bebaba);
 }
 
 
@@ -546,14 +529,14 @@ h2.subtitle {
   margin-bottom: 1.5rem;
   color: #454849;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 800;
   font-size: 1.3rem;
   font-family: Robo slab;
   transition: color 0.3s ease;
 }
 
 .project-link:hover {
-  color: rgb(63, 66, 66); 
+  color: rgb(34, 58, 190); 
   
 }
 
@@ -567,12 +550,14 @@ h2.subtitle {
   font-size: 2rem;
   letter-spacing: 1px;
 }
+
+
 .line-separator {
   width: 90%;
   height: 0.5px;
   margin: 3rem auto;
-  background: linear-gradient(90deg, rgb(150, 153, 155), #ffffff);
-  background-size: 250% 250%;
+  background: linear-gradient(90deg, rgb(150, 153, 155), #bbb8b8);
+ 
   border-radius: 50px;
 
  
@@ -588,7 +573,7 @@ h2.subtitle {
 
 @keyframes drawFlow {
   to {
-    width: 410px;
+    width: 910px;
     opacity: 1;
   }
 }
@@ -614,7 +599,7 @@ h2.subtitle {
 
   @keyframes drawFlowMobile {
     to {
-      width: 80%;
+      width: 90%;
       opacity: 1;
     }
   }
@@ -640,8 +625,7 @@ h2.subtitle {
   height: 3.5rem;
   overflow: hidden;
   background-color: transparent;
-  
-  margin-top: 0.5rem;
+  margin-top: 3.5rem;
   padding:  0;
   white-space: nowrap;
 }
@@ -673,8 +657,7 @@ h2.subtitle {
   font-size: 2rem;
   font-weight: 700;
   color:  #6a6b6b; 
-  
-  margin-bottom: 3.5rem;
+  margin-bottom: 4.5rem;
 }
 .h3-pricing {
   font-size: 1.5rem;
@@ -805,12 +788,24 @@ h2.subtitle {
   color: #fff;
 }
 
-
+.h2-contact {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff; 
+  background: linear-gradient(45deg, #333533, #f5f4f4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+  font-family:'Roboto slab';
+  opacity: 0;
+  transform: translateY(20px);
+  animation: titleEnter 0.8s ease-out forwards;
+}
 
 .form-card h2 {
   margin-bottom: 1rem;
    margin-bottom: 1rem;
-  color: rgb(253, 253, 253);
+  color: rgb(59, 57, 57);
    
   
 }

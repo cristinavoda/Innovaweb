@@ -68,7 +68,7 @@ onMounted(() => {
       radius: 2 + Math.random() * 2,
       dx: (Math.random() - 0.5) * 0.5,
       dy: (Math.random() - 0.5) * 0.5,
-      color: 'rgba(0, 204, 204, 0.25)'
+      color: 'rgba(190,195,202,0.5)',
     });
   }
 
@@ -99,7 +99,7 @@ onMounted(() => {
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(0,204,204,${0.15 * (1 - dist / MAX_DIST)})`;
+         ctx.strokeStyle = `rgba(184,115,51,${0.10 * (1 - dist / MAX_DIST)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -257,6 +257,6 @@ onMounted(() => {
   height: 800px;
   z-index: 0;
   pointer-events: none;
-
+color: rgba(60, 65, 65, 0.25);
 }
 </style>
